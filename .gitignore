@@ -1,0 +1,19 @@
+node_modules/
+.pnpm-store/
+.browser/
+dist/
+.taste-skill/
+output/
+*.log
+
+# Local source artwork and deployment tooling stay on this computer.
+/作品/
+/IP/
+/assets/
+/*_UI设计师_文字简历.txt
+/.deployment-tools/
+/.env
+/.env.*
+
+# Original PDFs are reconstructed from bounded-size parts in the Pages build.
+/public/portfolio/wenzhou-opc/*.pdf

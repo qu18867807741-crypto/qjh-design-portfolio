@@ -1,0 +1,58 @@
+[
+  {
+    "name": "墙面.pdf",
+    "target": "public/portfolio/wenzhou-opc/墙面.pdf",
+    "bytes": 102604641,
+    "sha256": "1828f9feb04f70526e4b2972be163add54f66399f6a7c3f4e71a6b1cd5c8317b",
+    "parts": [
+      {
+        "file": "document-1-01.part",
+        "bytes": 33554432,
+        "sha256": "ca9e7ad5684e2bc3245c12db54c8bb2e4d11423c2ba81476151e77afab59497a"
+      },
+      {
+        "file": "document-1-02.part",
+        "bytes": 33554432,
+        "sha256": "015a6b02ca7d1abd7baffc430c9ee3bf90e60104c512a44f34de3f7d3ccb2d80"
+      },
+      {
+        "file": "document-1-03.part",
+        "bytes": 33554432,
+        "sha256": "e8c62fdab62e80563072e304aa5b67c152729944203b64c0b00edb4d0a00d548"
+      },
+      {
+        "file": "document-1-04.part",
+        "bytes": 1941345,
+        "sha256": "54cdd5e2c11cd066c2877b911a06b2093689b965442f6d6ca1383d166ef808ab"
+      }
+    ]
+  },
+  {
+    "name": "POC墙面.pdf",
+    "target": "public/portfolio/wenzhou-opc/POC墙面.pdf",
+    "bytes": 125271077,
+    "sha256": "77bc193e2208f887ffe4c3d7884d36b120753ba8f8063276513d2f6b02ec08bd",
+    "parts": [
+      {
+        "file": "document-2-01.part",
+        "bytes": 33554432,
+        "sha256": "f0dffe0a6048ffcd492b5a42a51e7efd55b70affb442dede8381413275535c87"
+      },
+      {
+        "file": "document-2-02.part",
+        "bytes": 33554432,
+        "sha256": "509ecc7ac19a8713cbf2420b694242ca2f1bdc1da02524bc35da72d37a332b37"
+      },
+      {
+        "file": "document-2-03.part",
+        "bytes": 33554432,
+        "sha256": "08a47a7eb581a7db34ce916daf6225e6b8f76588c109cdfd3ec1b0514a3c07ce"
+      },
+      {
+        "file": "document-2-04.part",
+        "bytes": 24607781,
+        "sha256": "9596337cef063f1b97b79fbf7e69b04f317e6f4576d878c7fb1b165f58080b03"
+      }
+    ]
+  }
+]
