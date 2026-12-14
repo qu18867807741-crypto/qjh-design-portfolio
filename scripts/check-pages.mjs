@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 
 process.env.PLAYWRIGHT_BROWSERS_PATH = path.resolve('.browser');
 const { chromium } = createRequire(path.join(path.dirname(process.execPath), 'pages-qa.cjs'))('playwright');
@@ -53,6 +54,22 @@ try {
   await page.locator('.project-image img').evaluateAll(images=>images.forEach(img=>img.loading='eager'));
   await page.waitForFunction(()=>[...document.querySelectorAll('.project-image img')].every(img=>img.complete&&img.naturalWidth>0));
   ensure(await page.locator('.project-card').count()===8,'Eight project covers load under the repository path');
+  const portfolioDownload=page.getByRole('link',{name:'下载作品集（PDF）',exact:true});
+  ensure(await portfolioDownload.isVisible(),'Portfolio download button is visible in the work section');
+  const portfolioUrl=new URL(await portfolioDownload.getAttribute('href'),page.url());
+  ensure(portfolioUrl.pathname.startsWith(resourcePrefix),'Portfolio download uses the repository path');
+  const portfolioResponse=await page.request.head(portfolioUrl.href);
+  ensure(portfolioResponse.status()===200&&portfolioResponse.headers()['content-type']?.includes('application/pdf'),'Portfolio PDF returns HTTP 200 and PDF content type');
+  await portfolioDownload.focus();
+  const downloadEvent=page.waitForEvent('download');
+  await portfolioDownload.press('Enter');
+  const download=await downloadEvent;
+  ensure(download.suggestedFilename()==='瞿积豪-作品集.pdf','Keyboard activation downloads the PDF with its original Chinese filename');
+  const downloadedFile=`${out}/${process.env.PAGES_URL?'live':'local'}-download.pdf`;
+  await download.saveAs(downloadedFile);
+  const hash=buffer=>createHash('sha256').update(buffer).digest('hex');
+  ensure(hash(await fs.readFile(downloadedFile))===hash(await fs.readFile('public/downloads/qjh-portfolio.pdf')),'Downloaded portfolio matches the supplied PDF byte for byte');
+  await page.locator('#work').screenshot({path:`${out}/${process.env.PAGES_URL?'live':'local'}-work-download.png`});
   const firstTitle = await page.locator('.project-card h3').first().innerText();
   await page.locator('.project-card').first().click();
   ensure(await page.locator('.case-page h1').innerText()===firstTitle,'Project detail navigation works');
@@ -83,6 +100,14 @@ try {
   await page.goto(base,{waitUntil:'networkidle'});
   ensure(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Mobile homepage has no horizontal overflow');
   await page.screenshot({path:`${out}/${process.env.PAGES_URL?'live':'local'}-mobile.png`});
+  for(const width of [390,768]) {
+    await page.setViewportSize({width,height:900});
+    await page.goto(base+'#work',{waitUntil:'networkidle'});
+    const button=page.getByRole('link',{name:'下载作品集（PDF）',exact:true});
+    const bounds=await button.boundingBox();
+    ensure(bounds&&bounds.height>=44&&bounds.x>=0&&bounds.x+bounds.width<=width&&await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Portfolio download fits the ${width}px viewport with a usable target`);
+    await page.screenshot({path:`${out}/${process.env.PAGES_URL?'live':'local'}-work-download-${width}.png`});
+  }
   ensure(errors.length===0,'No runtime errors or failed resources');
   const report={url:base,passed:results.length,results,errors};
   await fs.writeFile(`${out}/${process.env.PAGES_URL?'live':'local'}-checks.json`,JSON.stringify(report,null,2));

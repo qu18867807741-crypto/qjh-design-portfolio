@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { projects, categories } from './portfolio';
-import { Arrow, SectionLabel } from './ui';
+import { Arrow, Button, SectionLabel } from './ui';
 import { CategoryTabs, ProjectCard } from './Portfolio.jsx';
 import { gsap, useGSAP, useMotion, useSectionReveal } from './motion';
 import { assetUrl } from './asset-url';
@@ -209,7 +209,13 @@ export default function WorkShowcase() {
       if (!event.currentTarget.contains(event.relatedTarget)) { setFocused(false); resetIdle(); }
     }}>
     <div className="wrap">
-      <div className="work-heading" data-reveal><div><SectionLabel number="02">SELECTED WORK</SectionLabel><h2>作品展示<span className="heading-dot">.</span></h2></div><p>从产品界面，到视觉表达。<br/>每个项目，都回应一个具体的场景。</p></div>
+      <div className="work-heading" data-reveal>
+        <div><SectionLabel number="02">SELECTED WORK</SectionLabel><h2>作品展示<span className="heading-dot">.</span></h2></div>
+        <div className="work-heading-aside">
+          <p>从产品界面，到视觉表达。<br/>每个项目，都回应一个具体的场景。</p>
+          <Button className="portfolio-download" href={assetUrl('/downloads/qjh-portfolio.pdf')} download="瞿积豪-作品集.pdf" aria-label="下载作品集（PDF）">下载作品集 <span aria-hidden="true">PDF</span><Arrow direction="down"/></Button>
+        </div>
+      </div>
       <div className="work-toolbar"><CategoryTabs value={category} onChange={selectCategory}/><span className="archive-count">{String(selected.length).padStart(2, '0')} 个项目 <span>/</span> 持续更新</span></div>
       <div ref={stage} className="work-stage" role="region" aria-roledescription="轮播" aria-label={`${category}作品`}>
         <div className="project-grid home-project-grid" id="work-showcase-grid">
